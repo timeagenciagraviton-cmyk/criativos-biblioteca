@@ -1,0 +1,256 @@
+<title>Radar de Criativos 02/12</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: mesa de edição — cabeçalho curto, galeria de cards com "monitor" 9:16 esquemático, depois Top 3 e prioridades */
+:root{
+  --bg:#f3f4f7; --surface:#ffffff; --fg:#151821; --muted:#5c6273; --line:#dfe2ea;
+  --accent:#2f54eb; --hi:#ffcf33; --frame:#1b1f2b; --frame-2:#2b3142; --ok:#1f8a5b; --warn:#b26a00; --low:#6b7280;
+  --display:"Archivo",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#10131b; --surface:#181c27; --fg:#e8eaf0; --muted:#9aa1b2; --line:#2a3040;
+  --accent:#7d97ff; --hi:#ffd54d; --frame:#0a0c12; --frame-2:#232838; --ok:#4cc790; --warn:#f0a63a; --low:#9aa1b2; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10131b; --surface:#181c27; --fg:#e8eaf0; --muted:#9aa1b2; --line:#2a3040;
+  --accent:#7d97ff; --hi:#ffd54d; --frame:#0a0c12; --frame-2:#232838; --ok:#4cc790; --warn:#f0a63a; --low:#9aa1b2; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 64px;display:grid;gap:40px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:clamp(28px,4.5vw,44px);font-weight:800;letter-spacing:-.01em}
+h2{font-size:24px;font-weight:700}
+h3{font-size:17px;font-weight:700}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+header{display:grid;gap:12px}
+header p{margin:0;max-width:68ch;color:var(--muted)}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:12px 16px;max-width:80ch;font-size:13.5px;color:var(--muted)}
+.note b{color:var(--fg)}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{font:500 13px var(--body);border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:6px 12px;border-radius:999px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.filters button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;display:grid;grid-template-columns:118px 1fr;gap:16px;padding:16px;min-width:0}
+.card .body{min-width:0;display:grid;gap:8px;align-content:start}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip{font:500 11.5px var(--mono);padding:2px 8px;border-radius:4px;border:1px solid var(--line);color:var(--muted)}
+.chip.cat{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 40%,transparent)}
+.d-Básico{color:var(--ok)} .d-Intermediário{color:var(--warn)} .d-Avançado{color:#d6455d}
+.card p{margin:0;font-size:13.5px}
+.card .src{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.card a{color:var(--accent);font-weight:600;font-size:13px;text-decoration:none}
+.card a:hover{text-decoration:underline}
+details{font-size:13px;color:var(--muted)}
+details summary{cursor:pointer;color:var(--fg);font-weight:500}
+details dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:8px 0 0}
+details dt{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.05em;padding-top:2px}
+details dd{margin:0;color:var(--fg)}
+.tag-h{font:500 10px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--warn)}
+/* monitor 9:16 */
+.mon{width:118px;aspect-ratio:9/16;max-width:100%;background:var(--frame);border-radius:8px;position:relative;overflow:hidden;align-self:start}
+.mon::after{content:"prévia esquemática";position:absolute;left:0;right:0;bottom:4px;text-align:center;font:9px var(--mono);color:#ffffff66}
+.face{position:absolute;left:50%;top:38%;width:46px;height:46px;border-radius:50%;background:#c9a68a;transform:translate(-50%,-50%)}
+.face::after{content:"";position:absolute;left:50%;top:44px;width:80px;height:70px;border-radius:40px 40px 0 0;background:#3c4a6b;transform:translateX(-50%)}
+.cap{position:absolute;left:8px;right:8px;top:70%;text-align:center;font:800 13px var(--display);color:#fff;text-shadow:0 2px 0 #000,0 0 6px #000}
+.cap span{display:inline-block}
+.pop span{animation:pop 2.4s infinite}
+.pop span:nth-child(2){animation-delay:.6s}.pop span:nth-child(3){animation-delay:1.2s}
+@keyframes pop{0%,100%{transform:scale(1);color:#fff}8%{transform:scale(1.25);color:var(--hi)}25%{transform:scale(1);color:var(--hi)}35%{color:#fff}}
+.float{animation:flt 3s ease-in-out infinite}
+@keyframes flt{0%,100%{transform:translate(0,0) rotate(-2deg)}50%{transform:translate(3px,-4px) rotate(2deg)}}
+.g4{position:absolute;inset:6px 6px 18px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:4px}
+.g4 i{background:var(--frame-2);border-radius:3px;animation:cell 3s infinite both}
+.g4 i:nth-child(1){background:#6c7a99}.g4 i:nth-child(2){background:#9a8a6c;animation-delay:.2s}.g4 i:nth-child(3){background:#6c998a;animation-delay:.4s}.g4 i:nth-child(4){background:#996c7a;animation-delay:.6s}
+@keyframes cell{0%{opacity:0;transform:scale(.8)}15%,100%{opacity:1;transform:none}}
+.half{position:absolute;left:0;right:0;bottom:0;height:52%;background:var(--frame-2);overflow:hidden}
+.half .face{top:48%}
+.bul{position:absolute;left:10px;right:10px;top:10px;display:grid;gap:6px}
+.bul i{height:9px;border-radius:2px;background:#ffffff33;animation:bl 4s infinite both}
+.bul i:nth-child(1){animation-delay:0s}.bul i:nth-child(2){animation-delay:1s;width:80%}.bul i:nth-child(3){animation-delay:2s;width:90%}
+@keyframes bl{0%{opacity:0;transform:translateX(-10px)}8%{opacity:1;transform:none;background:var(--hi)}25%{background:#ffffff55}100%{opacity:1;background:#ffffff55}}
+.zoom .face{animation:zm 4s infinite}
+@keyframes zm{0%{transform:translate(-50%,-50%) scale(1)}48%{transform:translate(-50%,-50%) scale(1.08)}50%{transform:translate(-50%,-50%) scale(1.35)}100%{transform:translate(-50%,-50%) scale(1.42)}}
+.ba{position:absolute;inset:0;background:repeating-linear-gradient(45deg,#4a4f5c 0 8px,#3e434f 8px 16px)}
+.ba-after{position:absolute;inset:0;background:linear-gradient(160deg,#e9dcc6,#b9a68a);clip-path:inset(0 100% 0 0);animation:wipe 3.2s infinite cubic-bezier(.7,0,.2,1)}
+.ba-line{position:absolute;top:0;bottom:0;width:3px;background:#fff;box-shadow:0 0 8px #fff;left:0;animation:ln 3.2s infinite cubic-bezier(.7,0,.2,1)}
+@keyframes wipe{0%,25%{clip-path:inset(0 100% 0 0)}55%,100%{clip-path:inset(0 0 0 0)}}
+@keyframes ln{0%,25%{left:0}55%,100%{left:calc(100% - 3px)}}
+.lbl{position:absolute;top:8px;left:8px;font:600 9px var(--mono);color:#fff;background:#0008;padding:1px 4px;border-radius:2px}
+.broll{position:absolute;inset:0;background:linear-gradient(180deg,#5b7a94,#2f4255);animation:br 4s infinite steps(1)}
+@keyframes br{0%{opacity:0}35%{opacity:1}60%{opacity:0}}
+.three i{position:absolute;inset:0;animation:th 6s infinite steps(1)}
+.three i:nth-child(1){background:repeating-linear-gradient(45deg,#4a4f5c 0 8px,#3e434f 8px 16px)}
+.three i:nth-child(2){background:#1d2b44 linear-gradient(#7d97ff33 1px,transparent 1px) 0 0/12px 12px;animation-delay:-4s}
+.three i:nth-child(3){background:linear-gradient(160deg,#f2efe9,#c9bba5);animation-delay:-2s}
+@keyframes th{0%{opacity:1}33.3%,100%{opacity:0}}
+.rh{position:absolute;inset:0;animation:rhy 2.4s infinite steps(1)}
+@keyframes rhy{0%{background:var(--frame-2)}25%{background:#5b7a94}50%{background:#6c5b94}75%{background:#946c5b}}
+.beat{position:absolute;left:8px;right:8px;bottom:18px;height:22px;display:flex;align-items:flex-end;gap:2px}
+.beat i{flex:1;background:var(--hi);animation:bt .5s infinite alternate}
+.beat i:nth-child(2n){animation-delay:.25s}.beat i:nth-child(3n){animation-delay:.12s}
+@keyframes bt{from{height:20%}to{height:100%}}
+section{display:grid;gap:16px}
+.top3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.spec{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;display:grid;gap:10px;align-content:start;min-width:0}
+.spec .n{font:800 13px var(--mono);color:var(--accent)}
+.spec ul{margin:0;padding-left:18px;font-size:13.5px;display:grid;gap:4px}
+.spec b{font-weight:600}
+.tbl{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:560px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+.pri{font:600 11px var(--mono);text-transform:uppercase;padding:2px 8px;border-radius:4px;white-space:nowrap}
+.pri.alta{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.pri.media{color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent)}
+.pri.baixa{color:var(--low);background:color-mix(in srgb,var(--low) 14%,transparent)}
+.ideas{margin:0;padding-left:18px;display:grid;gap:4px;max-width:80ch}
+@media (max-width:420px){.card{grid-template-columns:1fr}.mon{width:100%;max-width:180px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Graviton Video Editor · Radar diário · 02/12/2026</span>
+    <h1>Radar de Criativos</h1>
+    <p>10 referências de edição, duas por categoria, com análise técnica, as 3 técnicas mais interessantes do dia já especificadas para o editor e a lista de prioridades.</p>
+    <div class="note"><b>Limitação desta execução.</b> O ambiente bloqueou YouTube e Behance. Os links foram confirmados pelo índice de busca (título e descrição), mas os vídeos <b>não foram assistidos</b>. "Observado" traz só o que consta no título/descrição; técnica e reprodução são <b>hipóteses</b>, e a minutagem não foi verificada. Miniaturas reais não puderam ser carregadas, então cada card mostra uma <b>prévia esquemática</b> animada da técnica. Nenhum dado de desempenho é afirmado.</div>
+  </header>
+
+  <section>
+    <h2>Galeria</h2>
+    <div class="filters" role="group" aria-label="Filtrar por categoria" id="filters"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section>
+    <h2>Top 3 técnicas do dia</h2>
+    <div class="top3">
+      <article class="spec">
+        <span class="n">01 · refs 6 + 8</span>
+        <h3>Revelação Antes/Depois com etapa de projeto</h3>
+        <ul>
+          <li><b>Resultado:</b> o "depois" revela o "antes" por máscara com linha divisória; variante antes → render → depois.</li>
+          <li><b>Elementos:</b> 2–3 mídias alinhadas, divisória, rótulos ANTES/PROJETO/DEPOIS.</li>
+          <li><b>Parâmetros:</b> direção, duração 300–900 ms (550), easing, espessura/cor da linha, rótulos, vai-e-volta, sincronia com a batida.</li>
+          <li><b>Animação:</b> hold 1 s → wipe → zoom lento 100→106% no depois → divisória pode parar em 50%.</li>
+          <li><b>Nichos:</b> reformas, interiores, alto padrão, odonto, estética.</li>
+          <li><b>Tecnologia:</b> máscara animada (FFmpeg alphamerge ou Remotion clip-path), alinhamento por homografia (OpenCV).</li>
+        </ul>
+      </article>
+      <article class="spec">
+        <span class="n">02 · refs 4 + 3</span>
+        <h3>Lista Falada</h3>
+        <ul>
+          <li><b>Resultado:</b> apresentador numa metade; tópicos entram um a um quando são ditos, com o item atual em destaque.</li>
+          <li><b>Elementos:</b> vídeo, transcrição com tempo por palavra, 2–6 tópicos, ícones.</li>
+          <li><b>Parâmetros:</b> divisão 50/50, 60/40 ou 40/60; posição; estilo do item; animação; cor de destaque; gatilho por palavra-chave.</li>
+          <li><b>Animação:</b> entrada de 300 ms (deslize 24 px + fade), check desenhado em 200 ms, item anterior a 50% de opacidade.</li>
+          <li><b>Nichos:</b> serviços profissionais, etapas de tratamento, "3 erros na reforma".</li>
+          <li><b>Tecnologia:</b> WhisperX, MediaPipe para recorte do rosto, Remotion ou ASS + FFmpeg.</li>
+        </ul>
+      </article>
+      <article class="spec">
+        <span class="n">03 · ref 5</span>
+        <h3>Zoom Dinâmico automático</h3>
+        <ul>
+          <li><b>Resultado:</b> talking head sempre em movimento: zoom lento no trecho e punch-in nos cortes e frases de impacto.</li>
+          <li><b>Elementos:</b> vídeo (ideal 4K), lista de cortes, palavras de ênfase.</li>
+          <li><b>Parâmetros:</b> zoom lento 0–10% (5), punch-in 110–130% (118), frequência, âncora no rosto, suavização, motion blur.</li>
+          <li><b>Animação:</b> punch-in seco ou de 150 ms ease-out; nunca dois seguidos na mesma escala.</li>
+          <li><b>Nichos:</b> todos com pessoa falando.</li>
+          <li><b>Tecnologia:</b> MediaPipe + filtro One Euro, FFmpeg crop/scale ou Remotion; alerta de perda de resolução.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>Novas ideias de componentes</h2>
+    <ul class="ideas">
+      <li>Modificador "Flutuar" para legendas e títulos (ref 2).</li>
+      <li>Grade de layouts 9:16 (2 empilhados, 2x2, 1+3) com ponto focal por célula (ref 3).</li>
+      <li>Sugestão de pontos de B-roll pela transcrição (ref 7).</li>
+      <li>"Encaixar cortes na batida" (ref 10).</li>
+      <li>Medidor de ritmo que alerta após 3 s sem mudança visual (ref 9).</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>O que vale implementar no editor</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>Prioridade</th><th>Proposta</th><th>Motivo</th></tr></thead>
+      <tbody>
+        <tr><td><span class="pri alta">Alta</span></td><td>Revelação Antes/Depois (+ etapa de projeto)</td><td>Atende arquitetura, reformas, odonto e estética; implementação simples</td></tr>
+        <tr><td><span class="pri alta">Alta</span></td><td>Zoom Dinâmico automático</td><td>Serve para qualquer talking head; baixa complexidade com detecção de rosto</td></tr>
+        <tr><td><span class="pri media">Média</span></td><td>Lista Falada</td><td>Depende de tempo por palavra e layout dividido; forte para serviços profissionais</td></tr>
+        <tr><td><span class="pri media">Média</span></td><td>Layouts de grade 9:16</td><td>Mostra vários ambientes ou resultados de uma vez</td></tr>
+        <tr><td><span class="pri media">Média</span></td><td>Encaixar cortes na batida</td><td>Exige análise de áudio; ganho de ritmo perceptível</td></tr>
+        <tr><td><span class="pri baixa">Baixa</span></td><td>Modificador "Flutuar"</td><td>Refinamento visual pequeno</td></tr>
+        <tr><td><span class="pri baixa">Baixa</span></td><td>Sugestão de B-roll pela transcrição</td><td>Requer banco de mídias organizado por tags</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>Fila para revisão manual</h2>
+    <p style="margin:0;max-width:75ch;color:var(--muted);font-size:14px">A Meta Ads Library retornou 5.066 anúncios ativos no Brasil para "projeto de arquitetura de interiores", mas a API só entrega metadados, sem o criativo. Estes não foram contados como referências; vale abrir para avaliar a edição:</p>
+    <ul class="ideas" style="font-size:14px">
+      <li>Sutto &amp; Lagrotta Arquitetura e Interiores — <a href="https://www.facebook.com/ads/library/?id=29054856950851767" target="_blank" rel="noopener">anúncio 29054856950851767</a></li>
+      <li>Casa Oásis Arquitetura &amp; Engenharia — <a href="https://www.facebook.com/ads/library/?id=2034009717265785" target="_blank" rel="noopener">anúncio 2034009717265785</a></li>
+      <li>Daniela Salvador Arquitetura e Interiores — <a href="https://www.facebook.com/ads/library/?id=2776088256174506" target="_blank" rel="noopener">anúncio 2776088256174506</a></li>
+      <li>Reforma Sem Stress — <a href="https://www.facebook.com/ads/library/?id=3031333923925934" target="_blank" rel="noopener">anúncio 3031333923925934</a></li>
+    </ul>
+  </section>
+</div>
+
+<script>
+const P={
+ pop:'<div class="face"></div><div class="cap pop"><span>VOCÊ</span> <span>PRECISA</span> <span>DISSO</span></div>',
+ float:'<div class="face"></div><div class="cap float">3 ERROS</div>',
+ grid:'<div class="g4"><i></i><i></i><i></i><i></i></div>',
+ list:'<div class="bul"><i></i><i></i><i></i></div><div class="half"><div class="face"></div></div>',
+ zoom:'<div class="zoom"><div class="face"></div></div>',
+ wipe:'<div class="ba"></div><div class="ba-after"></div><div class="ba-line"></div><span class="lbl">ANTES → DEPOIS</span>',
+ broll:'<div class="face"></div><div class="broll"></div><span class="lbl">A-ROLL / B-ROLL</span>',
+ three:'<div class="three"><i></i><i></i><i></i></div><span class="lbl">ANTES · PROJETO · DEPOIS</span>',
+ rhythm:'<div class="rh"></div><div class="face"></div><div class="cap pop"><span>CORTE</span> <span>A</span> <span>CORTE</span></div>',
+ beat:'<div class="rh"></div><div class="beat"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>'
+};
+const R=[
+ ["pop","Legendas","Premiere Pro Animated Captions Tutorial — FREE Preset Included!","https://www.youtube.com/watch?v=HsFSKkPwb_s","YouTube · criador não identificado no índice","Legenda “pop” estilo Hormozi com destaque de palavra","Básico","Tutorial de legendas animadas estilo Hormozi no Premiere, com preset gratuito, sem plugins nem After Effects.","1–3 palavras por vez, caixa alta, bold com contorno, palavra ativa colorida e entrada com escala 100→115→100%.","Timestamps por palavra; blocos de 1–3 palavras; entrada elástica de ~120 ms; contorno 6–8 px.","Marketing, serviços profissionais, estética, odonto","Preset “Pop Bold” com cor de destaque por palavra-chave."],
+ ["float","Legendas","Premiere pro Floating Text like Alex Hormozi","https://www.youtube.com/watch?v=74CDcWkOXKg","YouTube · criador não identificado no índice","Texto flutuante com deriva e rotação sutis","Básico","Efeito de texto flutuante associado ao estilo Hormozi no Premiere.","Wiggle de baixa amplitude (±2–4 px, ±1–2°) mantém o texto vivo na tela.","Ruído Perlin de 0,5–1 Hz em posição e rotação após a entrada.","Marketing, serviços, arquitetura","Modificador “Flutuar” para qualquer legenda ou título."],
+ ["grid","Composição","The BEST WAY to Create VERTICAL SPLIT SCREEN Videos in Premiere Pro CC","https://www.youtube.com/watch?v=XuI8ar0FiQg","YouTube · criador não identificado no índice","Tela dividida vertical em 2, 4 ou 5 painéis","Intermediário","Telas divididas verticais 4-em-1 e 5-em-1 com nests, Crop e Transform.","Cada painel é uma sequência aninhada recortada numa grade 9:16 com divisórias finas.","Grade configurável em 1080×1920, recorte cover com ponto focal, gap 4–12 px, entrada em cascata.","Arquitetura, reformas, estética","Layouts 2 empilhados, 2×2 e 1+3 para vários ambientes ou resultados."],
+ ["list","Composição","How to Build a Professional Split Screen in iMovie (No Plugins)","https://www.youtube.com/watch?v=nSqdgUsS2E8","YouTube · criador não identificado no índice","Talking head + tópicos animados","Intermediário","Layout com a pessoa falando de um lado e tópicos animados do outro.","Tópicos entram um por vez em sincronia com a fala.","Divisão 60/40 no vertical; cada tópico entra no timestamp da palavra; tópico ativo destacado.","Serviços profissionais, odonto, marketing, alto padrão","Componente “Lista Falada”."],
+ ["zoom","Animações","DYNAMIC ZOOM Premiere Pro Tutorial (Smooth Slow Zoom Effect Perfect for YouTube Videos)","https://www.youtube.com/watch?v=SeMOS1akDAs","YouTube · criador não identificado no índice","Dynamic Zoom: zoom lento + punch-in","Básico","Técnica de keyframes chamada Dynamic Zoom, usada pelo criador em todos os vídeos de talking head.","Zoom lento de 100→108% por trecho e saltos de enquadramento nos cortes, com easing.","Gravar em 4K, zoom lento 3–8%, punch-in 115–125% centrado no rosto.","Todos com pessoa falando","Automação “Zoom Dinâmico” com detecção de rosto."],
+ ["wipe","Animações","Capcut Tutorial - BEFORE and AFTER Transition (ENGLISH)","https://www.youtube.com/watch?v=YTXu9y0o2vY","YouTube · criador não identificado no índice","Transição antes/depois por wipe","Básico","Tutorial de transição antes e depois no CapCut; buscas paralelas mostram variantes com wipe e botão liga/desliga.","Máscara linear revela o depois sobre o antes, sincronizada à batida.","Duas camadas alinhadas, máscara de 400–700 ms, divisória branca com brilho, rótulos.","Reformas, interiores, estética, odonto","Transição “Revelação Antes/Depois”."],
+ ["broll","Materiais complementares","2025 VSL Editing: B-Roll Mastery (Part 2)","https://www.youtube.com/watch?v=BRGvD3wjDnU","YouTube · criador não identificado no índice","B-roll sobre narração em VSL","Intermediário","Segunda parte de série sobre B-roll em edição de VSL.","Cortes de apoio de ~2 s ilustram o que é dito; volta ao rosto nas frases de impacto.","Marcar conceitos na transcrição, inserir 1,5–3 s de B-roll, rosto em promessas e CTA, B-roll abaixo de ~60% do tempo.","Marketing, serviços, arquitetura","Sugestão automática de pontos de B-roll."],
+ ["three","Materiais complementares","Digital Smile Design, Before and After Smile Transformation at Austin Artistic Dental","https://www.youtube.com/watch?v=PAiW_YZknGs","YouTube · Austin Artistic Dental","Antes → planejamento digital → depois","Intermediário","Vídeo da clínica mostrando o Digital Smile Design, com prévia do resultado planejado antes do tratamento.","A etapa de planejamento funciona como ponte narrativa; transfere para render → obra pronta.","Antes (2 s) → tela de planejamento com moldura de software (2–3 s) → depois com zoom lento e rótulo.","Odonto, estética, arquitetura, reformas","Template “Antes → Projeto → Depois”."],
+ ["rhythm","Edição completa","Viral Talking Head Reel Edit in After Effects","https://www.youtube.com/shorts/UbdleuYhvac","YouTube Shorts · criador não identificado no índice","Reel talking head com motion graphics","Avançado","Edição de reel de talking head no After Effects com motion graphics e transições.","Mudança visual a cada 1–3 s (corte, zoom, gráfico ou legenda).","Remover silêncios, alternar enquadramentos, gráfico por ideia, legendas sempre ativas, SFX nas transições.","Marketing, serviços profissionais","Referência de ritmo para o modo “Alta Retenção”."],
+ ["beat","Edição completa","Top 5 Editing Trends for TikTok, YouTube Shorts & Instagram Reels","https://www.youtube.com/watch?v=d-BTviCGWMs","YouTube · associado à Movavi segundo o índice","Cortes na batida, tela dividida e legendas cinéticas","Intermediário","Capítulos indexados incluem jump cuts sincronizados com a batida e tela dividida; a descrição cita legendas cinéticas e ênfase com emoji.","Cortes caem nas batidas da trilha, dando ritmo mesmo ao conteúdo falado.","Detectar BPM/onsets e encaixar cortes na batida mais próxima (±80 ms).","Todos","Função “Encaixar cortes na batida”."]
+];
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const grid=document.getElementById('grid');
+grid.innerHTML=R.map((r,i)=>`<article class="card" data-cat="${r[1]}">
+ <div class="mon" aria-hidden="true">${P[r[0]]}</div>
+ <div class="body">
+  <div class="meta"><span class="chip">#${i+1}</span><span class="chip cat">${r[1]}</span><span class="chip d-${r[6]}">${r[6]}</span></div>
+  <h3>${esc(r[5])}</h3>
+  <p class="src">${esc(r[2])}<br>${esc(r[4])}</p>
+  <p><b>Aplicação:</b> ${esc(r[11])}</p>
+  <a href="${r[3]}" target="_blank" rel="noopener">Abrir original ↗</a>
+  <details><summary>Análise técnica</summary><dl>
+   <dt>Observado</dt><dd>${esc(r[7])}</dd>
+   <dt>Hipótese</dt><dd>${esc(r[8])} <span class="tag-h">não verificado</span></dd>
+   <dt>Momento</dt><dd>Não verificado</dd>
+   <dt>Reproduzir</dt><dd>${esc(r[9])}</dd>
+   <dt>Nichos</dt><dd>${esc(r[10])}</dd>
+  </dl></details>
+ </div></article>`).join('');
+const cats=["Todas",...new Set(R.map(r=>r[1]))];
+const f=document.getElementById('filters');
+f.innerHTML=cats.map((c,i)=>`<button type="button" id="f${i}" aria-pressed="${i===0}">${c}</button>`).join('');
+f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ f.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ grid.querySelectorAll('.card').forEach(c=>c.hidden=!(b.textContent==="Todas"||c.dataset.cat===b.textContent));});
+</script>
